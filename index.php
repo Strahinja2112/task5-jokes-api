@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require __DIR__ . '/db.php';
@@ -58,17 +59,98 @@ function h(string $value): string
 ?>
 <!doctype html>
 <html lang="sr">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Šale o programiranju</title>
     <style>
-        body { font: 16px/1.5 system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #20232a; }
-        article { border: 1px solid #ddd; border-radius: 8px; padding: 18px; margin: 16px 0; }
-        .error { color: #a11919; }
-        small { color: #666; }
+        :root {
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
+            background: #0b0c0b;
+            color: #f2e9da;
+            font: 500 1.25rem/1.5 'Bodoni Moda', Georgia, serif;
+        }
+
+        h1 {
+            max-width: 12ch;
+            margin: 0 0 clamp(2rem, 6vw, 5rem);
+            font-size: clamp(3.5rem, 9vw, 6rem);
+            line-height: 1;
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+        }
+
+        article {
+            margin: 0 0 1rem;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            border: 1px solid #393832;
+            background: #181917;
+        }
+
+        article p {
+            max-width: 32ch;
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.16;
+            letter-spacing: -0.025em;
+            overflow-wrap: anywhere;
+            text-wrap: pretty;
+        }
+
+        article p+p {
+            margin-top: 0.7em;
+        }
+
+        strong {
+            color: #e7bb85;
+            font-weight: 700;
+        }
+
+        small {
+            display: block;
+            margin-top: 2rem;
+            color: #bfb5a7;
+            font-size: 1.15rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .error {
+            color: #ffb8aa;
+            font-size: 1.5rem;
+        }
+
+        ::selection {
+            background: #e7bb85;
+            color: #0b0c0b;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: clamp(2.6rem, 11vw, 3.5rem);
+            }
+
+            article {
+                padding: 1.5rem;
+            }
+
+            small {
+                margin-top: 1.5rem;
+            }
+        }
     </style>
 </head>
+
 <body>
     <h1>Šale o programiranju</h1>
     <?php if ($error !== null): ?><p class="error" role="alert"><?= h($error) ?></p><?php endif; ?>
@@ -85,4 +167,5 @@ function h(string $value): string
         </article>
     <?php endforeach; ?>
 </body>
+
 </html>
